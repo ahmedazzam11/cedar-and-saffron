@@ -12,7 +12,7 @@ export default function Story({ onShop }) {
   return (
     <section className="story section" id="story">
       <div className="container story-grid">
-        <Reveal className="story-media">
+        <Reveal className="story-media" tilt tiltMax={5}>
           <div className="story-photo">
             <img
               src={`${import.meta.env.BASE_URL}images/farm.jpg`}

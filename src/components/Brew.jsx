@@ -26,7 +26,7 @@ export default function Brew({ onShop }) {
   return (
     <section className="brew section" id="brew">
       <div className="container brew-grid">
-        <Reveal className="brew-media">
+        <Reveal className="brew-media" tilt tiltMax={5}>
           <img
             src={`${import.meta.env.BASE_URL}images/brew.jpg`}
             alt="Pour-over coffee brewing in a white ceramic dripper beside a cup of black coffee and scattered beans"

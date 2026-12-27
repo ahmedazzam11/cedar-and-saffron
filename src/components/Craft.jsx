@@ -56,7 +56,7 @@ export default function Craft({ onShop }) {
           </button>
         </Reveal>
 
-        <Reveal className="craft-stage" delay={120}>
+        <Reveal className="craft-stage" delay={120} tilt tiltMax={7}>
           <div className="craft-bag-wrap">
             <ProductBag product={HERO_BAG} size="heroCenter" />
           </div>

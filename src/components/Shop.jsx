@@ -3,14 +3,16 @@ import { ChevronDown, Plus, Search, SlidersHorizontal, X } from 'lucide-react'
 import { CATEGORIES, CATEGORY_LABELS, PRODUCTS, PRODUCT_COUNT, countByCategory, formatPrice } from '../data/products.js'
 import ProductBag from './ProductBag.jsx'
 import Reveal from './Reveal.jsx'
+import { usePointerTilt } from '../hooks/useTilt.js'
 
 export const TINTS = ['sand', 'sage', 'blush', 'cream', 'mist', 'honey']
 const PAGE = 12
 const ROAST_ORDER = { Light: 1, 'Light-Medium': 2, Medium: 3, 'Medium-Dark': 4, Dark: 5 }
 
 function ProductCard({ product, index, onQuickView, onQuickAdd }) {
+  const cardRef = usePointerTilt({ max: 9, scale: 1.025 })
   return (
-    <article className="product-card">
+    <article className="product-card tilt" ref={cardRef}>
       <div className={`product-visual tint--${TINTS[index % TINTS.length]}`}>
         {product.badge && <span className="product-badge">{product.badge}</span>}
         <span className="product-score">{product.score} pts</span>
@@ -31,6 +33,7 @@ function ProductCard({ product, index, onQuickView, onQuickAdd }) {
         >
           <Plus size={18} strokeWidth={2.3} />
         </button>
+        <span className="tilt-glare" aria-hidden="true" />
       </div>
       <div className="product-info">
         <div className="product-topline">

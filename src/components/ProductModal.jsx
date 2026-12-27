@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Coffee, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import ProductBag from './ProductBag.jsx'
 import { CATEGORY_LABELS, PRODUCTS, formatPrice } from '../data/products.js'
+import { usePointerTilt } from '../hooks/useTilt.js'
 
 const TINTS = ['sand', 'sage', 'blush', 'cream', 'mist', 'honey']
 
 export default function ProductModal({ product, onClose, onAdd }) {
   const [qty, setQty] = useState(1)
   const closeRef = useRef(null)
+  const visualRef = usePointerTilt({ max: 6, scale: 1, enabled: Boolean(product) })
 
   useEffect(() => {
     setQty(1)
@@ -45,7 +47,7 @@ export default function ProductModal({ product, onClose, onAdd }) {
           <X size={20} />
         </button>
 
-        <div className={`modal-visual tint--${tint}`}>
+        <div className={`modal-visual tint--${tint} tilt`} ref={visualRef}>
           <span className="modal-visual-kicker">{CATEGORY_LABELS[product.category]}</span>
           <span className="modal-visual-score">{product.score} pts · {product.roast} roast</span>
           <div className="modal-bag">

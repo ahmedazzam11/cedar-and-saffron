@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight, Star } from 'lucide-react'
 import { FEATURED } from '../data/products.js'
 import ProductBag from './ProductBag.jsx'
+import { usePointerParallax, usePointerTilt } from '../hooks/useTilt.js'
 
 export default function Hero({ onShopAll }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const total = FEATURED.length
+  const heroRef = usePointerParallax()
+  const stageRef = usePointerTilt({ max: 9, scale: 1.01 })
 
   useEffect(() => {
     if (paused) return
@@ -25,6 +28,7 @@ export default function Hero({ onShopAll }) {
     <section
       className="hero"
       id="top"
+      ref={heroRef}
       aria-label="Featured coffees"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -71,7 +75,7 @@ export default function Hero({ onShopAll }) {
           </div>
         </div>
 
-        <div className="hero-stage">
+        <div className="hero-stage tilt" ref={stageRef}>
           <div className="stage-glow" aria-hidden="true" />
           <div className="stage-ring stage-ring--outer" aria-hidden="true" />
           <div className="stage-ring stage-ring--inner" aria-hidden="true" />

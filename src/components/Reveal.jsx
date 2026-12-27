@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
+import { usePointerTilt } from '../hooks/useTilt.js'
 
-// Fades content in as it scrolls into view. Falls back to visible with reduced motion.
-export default function Reveal({ children, delay = 0, className = '' }) {
+// Fades content in as it scrolls into view. Optional tilt adds pointer-driven 3D.
+// Falls back to visible with reduced motion.
+export default function Reveal({
+  children,
+  delay = 0,
+  className = '',
+  tilt = false,
+  tiltMax = 6,
+  tiltScale = 1,
+}) {
   const ref = useRef(null)
+  const tiltRef = usePointerTilt({ max: tiltMax, scale: tiltScale })
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el) return undefined
     if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShown(true)
-      return
+      return undefined
     }
     const io = new IntersectionObserver(
       (entries) => {
@@ -26,7 +36,14 @@ export default function Reveal({ children, delay = 0, className = '' }) {
   }, [])
 
   return (
-    <div ref={ref} className={`reveal ${shown ? 'is-visible' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <div
+      ref={(node) => {
+        ref.current = node
+        tiltRef.current = node
+      }}
+      className={`reveal ${shown ? 'is-visible' : ''} ${tilt ? 'tilt' : ''} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
       {children}
     </div>
   )
