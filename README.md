@@ -1,9 +1,10 @@
 # Cedar & Saffron — Small-Batch Coffee Roasters
 
 A complete storefront concept for a specialty coffee roaster: 60 real coffee
-products, a dark forest-green / saffron / oat palette, a floating three-bag hero
-carousel, an editorial coffee-swirl section, category filters, search, sorting,
-quick view, a persistent shopping bag and a demo checkout.
+products, a dark forest-green interface with saffron and warm cream accents, a
+floating three-bag hero carousel, an editorial coffee-swirl section, category
+filters, search, sorting, quick view, a persistent shopping bag and a demo
+checkout.
 
 ## Run locally
 
